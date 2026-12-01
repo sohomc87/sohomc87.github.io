@@ -1,0 +1,186 @@
+/*
+  sohomc87.github.io: the one stylesheet every page shares.
+
+  The home page says <body class="home">. Each app's support and privacy page says <body class="doc">.
+  An app's own colour is the variable --accent: on the home page it is set on that app's <li>,
+  on the app's own pages it is set in a one-line <style> in the head. Nothing else differs between apps.
+
+  The sky is a few layers behind the page, and none of them needs a script:
+    sky.webp / sky-tall.webp   the galaxy (wide screens / upright screens), under a very fine grain
+    two star layers that stay still, three that fade in and out at their own pace, and a rare shooting star.
+  Between two pages of the site the sky does not blink: the browser fades the page and leaves the sky alone.
+  People who ask their device for less motion get the same sky, standing still.
+*/
+
+:root {
+  color-scheme: dark;
+  --night: #03040c;                       /* the colour behind everything */
+  --ink: #eef2ff;                         /* text */
+  --ink-2: #c5cde6;                       /* quieter text */
+  --ink-3: #9ba6c9;                       /* quietest text */
+  --line: rgba(170, 190, 255, .17);       /* hairlines */
+  --star: #cfe0ff;                        /* links that belong to the site, not to one app */
+  --accent: var(--star);
+  --plate: linear-gradient(180deg, rgba(21, 27, 54, .74), rgba(9, 12, 27, .82));
+  --sky-soft: url("data:image/webp;base64,UklGRqIAAABXRUJQVlA4IJYAAABwBgCdASosABsAPpk6l0gloyIhMBqtULATCWcAwvg6fWbvj22y5PX3Xk24lr+jqxhnUwXltw+SAfsClcAA/v4UGX1sG4RUcPZdkKQ9S7KbaIOlnMMUrGbh8yRh/EGrIp2EOHTzNzQq1FE7dMzrnhxpNfiW5qIaR7Yp1LS4o+l3yUHUo69VNupEQOsTJAfPQ3EamPxwAAA=");                  /* a tiny soft copy of sky.webp: the glow is there before the picture arrives */
+  --sky-tall-soft: url("data:image/webp;base64,UklGRpQAAABXRUJQVlA4IIgAAABwBgCdASoZACwAPo06lUglI6IhNVv8AKARiWUAuKghYZvkk/OYTg7z0J9P5xYhQN77T+oza1gOP7SEMbAA/vvelDoW+PsMKN5ZFCLJJw70NUcYA/1NpZcPKisDqi8RPU5teUbtC19J+Rp1tAH16uQ5ETbTdZh7v8CKGZKaGTxiwhSt250xDoAA");
+  --grain: url("data:image/png;base64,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");
+  --stars-far: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='677' height='677' viewBox='0 0 677 677' fill='none' stroke-linecap='round'%3E%3Cpath d='M158.5 202.5h.01M562.5 113.5h.01M296.5 352.5h.01M565.5 344.5h.01M134.5 381.5h.01M24.5 291.5h.01M403.5 100.5h.01M517.5 535.5h.01M639.5 80.5h.01M214.5 265.5h.01M200.5 578.5h.01M92.5 322.5h.01M38.5 294.5h.01M437.5 618.5h.01M452.5 341.5h.01M470.5 220.5h.01M364.5 208.5h.01M618.5 500.5h.01M599.5 601.5h.01M311.5 45.5h.01M317.5 116.5h.01M301.5 360.5h.01M25.5 652.5h.01M605.5 278.5h.01M493.5 618.5h.01M65.5 71.5h.01M555.5 127.5h.01M71.5 323.5h.01M506.5 213.5h.01M652.5 448.5h.01M293.5 27.5h.01M576.5 334.5h.01M139.5 400.5h.01M302.5 318.5h.01M408.5 248.5h.01M594.5 245.5h.01M366.5 259.5h.01M350.5 206.5h.01M124.5 52.5h.01M269.5 310.5h.01M386.5 232.5h.01M239.5 563.5h.01M444.5 321.5h.01M165.5 432.5h.01M532.5 264.5h.01M633.5 648.5h.01M345.5 47.5h.01M222.5 368.5h.01M156.5 39.5h.01M621.5 647.5h.01M22.5 140.5h.01M541.5 10.5h.01M47.5 518.5h.01M220.5 366.5h.01M327.5 237.5h.01M566.5 378.5h.01M599.5 53.5h.01M390.5 455.5h.01M347.5 64.5h.01M200.5 622.5h.01M341.5 656.5h.01M180.5 433.5h.01M210.5 442.5h.01M665.5 314.5h.01M367.5 493.5h.01M172.5 166.5h.01M304.5 418.5h.01M286.5 204.5h.01M614.5 515.5h.01M267.5 656.5h.01M189.5 128.5h.01M295.5 125.5h.01M578.5 484.5h.01M73.5 604.5h.01M361.5 449.5h.01M113.5 293.5h.01M93.5 99.5h.01M512.5 487.5h.01M313.5 20.5h.01M130.5 193.5h.01M257.5 158.5h.01M206.5 108.5h.01M372.5 26.5h.01M465.5 312.5h.01M199.5 643.5h.01M650.5 643.5h.01M36.5 453.5h.01M579.5 128.5h.01M366.5 233.5h.01M433.5 435.5h.01M585.5 618.5h.01M315.5 566.5h.01M31.5 623.5h.01M272.5 195.5h.01M521.5 47.5h.01M261.5 397.5h.01M126.5 199.5h.01M87.5 432.5h.01M89.5 331.5h.01M41.5 224.5h.01M505.5 142.5h.01M84.5 341.5h.01M210.5 572.5h.01M116.5 235.5h.01M632.5 276.5h.01M445.5 24.5h.01M213.5 496.5h.01M258.5 421.5h.01M204.5 84.5h.01M555.5 466.5h.01M525.5 647.5h.01M660.5 454.5h.01M545.5 484.5h.01M131.5 374.5h.01M265.5 115.5h.01M407.5 265.5h.01M417.5 221.5h.01M549.5 36.5h.01M667.5 495.5h.01M665.5 536.5h.01M14.5 471.5h.01M285.5 656.5h.01M323.5 119.5h.01M554.5 96.5h.01M162.5 27.5h.01M355.5 630.5h.01M181.5 115.5h.01M434.5 33.5h.01M580.5 305.5h.01M153.5 665.5h.01M178.5 231.5h.01M194.5 668.5h.01M116.5 212.5h.01M458.5 582.5h.01M501.5 108.5h.01M643.5 385.5h.01M440.5 584.5h.01M661.5 516.5h.01M163.5 499.5h.01M175.5 243.5h.01M293.5 493.5h.01M63.5 570.5h.01M480.5 445.5h.01M23.5 633.5h.01M62.5 212.5h.01M382.5 326.5h.01M350.5 297.5h.01M533.5 307.5h.01M474.5 327.5h.01M331.5 169.5h.01M367.5 16.5h.01M350.5 649.5h.01M321.5 165.5h.01M287.5 565.5h.01M607.5 467.5h.01M576.5 130.5h.01M647.5 572.5h.01M266.5 542.5h.01M522.5 202.5h.01M650.5 388.5h.01M117.5 373.5h.01M92.5 398.5h.01M450.5 428.5h.01M429.5 651.5h.01M13.5 518.5h.01M102.5 411.5h.01M82.5 233.5h.01M285.5 234.5h.01M527.5 497.5h.01M119.5 124.5h.01M12.5 317.5h.01M325.5 28.5h.01M133.5 628.5h.01M21.5 305.5h.01M519.5 45.5h.01M345.5 417.5h.01M618.5 491.5h.01M121.5 559.5h.01M426.5 133.5h.01M250.5 278.5h.01M83.5 53.5h.01M313.5 262.5h.01M527.5 173.5h.01M395.5 566.5h.01M639.5 538.5h.01M437.5 305.5h.01M606.5 312.5h.01M253.5 165.5h.01M537.5 236.5h.01M296.5 590.5h.01M104.5 88.5h.01M307.5 644.5h.01M484.5 481.5h.01M639.5 139.5h.01M574.5 177.5h.01M207.5 190.5h.01M271.5 71.5h.01M456.5 470.5h.01M479.5 240.5h.01M665.5 630.5h.01M269.5 387.5h.01M209.5 488.5h.01M331.5 642.5h.01M253.5 155.5h.01M562.5 110.5h.01M394.5 321.5h.01M366.5 580.5h.01M374.5 177.5h.01M385.5 49.5h.01M28.5 346.5h.01M183.5 610.5h.01M604.5 158.5h.01M93.5 464.5h.01M474.5 420.5h.01M139.5 220.5h.01M343.5 619.5h.01M283.5 267.5h.01M583.5 506.5h.01M601.5 354.5h.01M196.5 254.5h.01M413.5 43.5h.01M210.5 167.5h.01M380.5 139.5h.01M288.5 84.5h.01M26.5 416.5h.01M556.5 535.5h.01M43.5 619.5h.01M551.5 355.5h.01M528.5 570.5h.01M260.5 249.5h.01M128.5 568.5h.01M306.5 60.5h.01M21.5 383.5h.01M642.5 174.5h.01M103.5 379.5h.01M510.5 444.5h.01M607.5 415.5h.01M562.5 594.5h.01M356.5 563.5h.01M10.5 626.5h.01M113.5 330.5h.01M219.5 594.5h.01M403.5 357.5h.01M80.5 398.5h.01M96.5 55.5h.01M618.5 282.5h.01M187.5 472.5h.01M408.5 559.5h.01M638.5 22.5h.01M13.5 415.5h.01M406.5 488.5h.01M495.5 228.5h.01M241.5 187.5h.01M390.5 529.5h.01M474.5 299.5h.01M279.5 148.5h.01M234.5 52.5h.01M388.5 95.5h.01M149.5 560.5h.01M268.5 159.5h.01M499.5 544.5h.01M663.5 502.5h.01M596.5 559.5h.01M225.5 317.5h.01M641.5 565.5h.01M605.5 328.5h.01M663.5 224.5h.01M65.5 398.5h.01M299.5 10.5h.01M572.5 243.5h.01M50.5 238.5h.01M11.5 137.5h.01M361.5 19.5h.01M266.5 115.5h.01M229.5 307.5h.01M336.5 439.5h.01M356.5 246.5h.01M507.5 92.5h.01M247.5 17.5h.01M642.5 24.5h.01M50.5 551.5h.01M328.5 120.5h.01M437.5 648.5h.01M384.5 100.5h.01M421.5 622.5h.01M244.5 615.5h.01M444.5 31.5h.01M260.5 24.5h.01M566.5 527.5h.01M347.5 599.5h.01M167.5 318.5h.01M585.5 254.5h.01M30.5 171.5h.01M222.5 451.5h.01M83.5 269.5h.01M223.5 206.5h.01M428.5 386.5h.01M409.5 548.5h.01M237.5 539.5h.01M140.5 192.5h.01' stroke='%23cfdcff' stroke-width='.8' opacity='.42'/%3E%3Cpath d='M289.5 232.5h.01M183.5 219.5h.01M535.5 501.5h.01M259.5 354.5h.01M492.5 303.5h.01M92.5 582.5h.01M95.5 237.5h.01M450.5 491.5h.01M374.5 252.5h.01M343.5 450.5h.01M34.5 170.5h.01M582.5 106.5h.01M123.5 193.5h.01M171.5 394.5h.01M598.5 253.5h.01M444.5 298.5h.01M76.5 270.5h.01M316.5 488.5h.01M414.5 183.5h.01M191.5 137.5h.01M14.5 391.5h.01M279.5 166.5h.01M23.5 361.5h.01M600.5 74.5h.01M62.5 68.5h.01M610.5 112.5h.01M594.5 390.5h.01M188.5 543.5h.01M644.5 76.5h.01M120.5 455.5h.01M641.5 191.5h.01M426.5 166.5h.01M243.5 325.5h.01M542.5 576.5h.01M92.5 46.5h.01M629.5 280.5h.01M289.5 116.5h.01M336.5 470.5h.01M468.5 241.5h.01M396.5 73.5h.01M399.5 296.5h.01M216.5 483.5h.01M254.5 365.5h.01M616.5 494.5h.01M341.5 519.5h.01M242.5 297.5h.01M660.5 141.5h.01M16.5 553.5h.01M255.5 371.5h.01M184.5 36.5h.01M451.5 166.5h.01M647.5 16.5h.01M257.5 204.5h.01M217.5 532.5h.01M116.5 624.5h.01M97.5 188.5h.01M392.5 427.5h.01M619.5 647.5h.01M235.5 407.5h.01M424.5 576.5h.01M596.5 564.5h.01M609.5 636.5h.01M58.5 161.5h.01M340.5 592.5h.01M508.5 527.5h.01M466.5 299.5h.01M539.5 356.5h.01M229.5 262.5h.01M125.5 37.5h.01M192.5 404.5h.01M435.5 632.5h.01M494.5 209.5h.01M366.5 395.5h.01M646.5 351.5h.01M507.5 130.5h.01M254.5 268.5h.01M602.5 438.5h.01M163.5 351.5h.01M255.5 438.5h.01M245.5 238.5h.01M413.5 100.5h.01M414.5 96.5h.01M317.5 58.5h.01M103.5 108.5h.01M227.5 258.5h.01M307.5 158.5h.01M297.5 216.5h.01M132.5 131.5h.01M468.5 608.5h.01M583.5 356.5h.01M626.5 71.5h.01M381.5 340.5h.01M114.5 494.5h.01M160.5 298.5h.01M556.5 45.5h.01M557.5 549.5h.01M538.5 382.5h.01M610.5 109.5h.01M97.5 408.5h.01M228.5 635.5h.01M216.5 422.5h.01M236.5 32.5h.01M635.5 559.5h.01M358.5 58.5h.01M597.5 249.5h.01M28.5 271.5h.01M650.5 445.5h.01M518.5 557.5h.01M475.5 243.5h.01M21.5 245.5h.01M90.5 124.5h.01M638.5 33.5h.01M172.5 122.5h.01M91.5 289.5h.01M481.5 462.5h.01M195.5 125.5h.01M406.5 86.5h.01M352.5 323.5h.01M349.5 27.5h.01M51.5 233.5h.01' stroke='%23f3f6ff' stroke-width='1' opacity='.55'/%3E%3Cpath d='M561.5 413.5h.01M596.5 99.5h.01M317.5 121.5h.01M35.5 220.5h.01M146.5 162.5h.01M354.5 638.5h.01M662.5 531.5h.01M219.5 528.5h.01M222.5 555.5h.01M13.5 167.5h.01M505.5 18.5h.01M163.5 415.5h.01M425.5 125.5h.01M184.5 650.5h.01M397.5 298.5h.01M306.5 146.5h.01M361.5 347.5h.01M548.5 9.5h.01M630.5 110.5h.01M665.5 403.5h.01M639.5 120.5h.01M11.5 246.5h.01M225.5 562.5h.01M566.5 20.5h.01M157.5 461.5h.01M174.5 335.5h.01M294.5 513.5h.01M285.5 311.5h.01M326.5 459.5h.01M580.5 472.5h.01M394.5 70.5h.01M511.5 658.5h.01M293.5 66.5h.01M634.5 444.5h.01' stroke='%23ffe2bf' stroke-width='1.1' opacity='.5'/%3E%3Cpath d='M641.5 39.5h.01M375.5 415.5h.01M380.5 153.5h.01M176.5 355.5h.01M628.5 576.5h.01M563.5 209.5h.01M568.5 601.5h.01M144.5 357.5h.01M555.5 659.5h.01M12.5 275.5h.01M541.5 425.5h.01M557.5 128.5h.01M650.5 461.5h.01M110.5 39.5h.01M527.5 495.5h.01M615.5 101.5h.01M42.5 346.5h.01M490.5 25.5h.01M640.5 604.5h.01M354.5 264.5h.01M227.5 483.5h.01M192.5 22.5h.01M9.5 291.5h.01M99.5 229.5h.01M602.5 425.5h.01M294.5 214.5h.01' stroke='%23b4c8ff' stroke-width='1.2' opacity='.6'/%3E%3C/svg%3E");
+  --stars-mid: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='941' height='941' viewBox='0 0 941 941' fill='none' stroke-linecap='round'%3E%3Cpath d='M460.5 479.5h.01M168.5 692.5h.01M652.5 321.5h.01M244.5 282.5h.01M261.5 862.5h.01M892.5 420.5h.01M616.5 849.5h.01M404.5 642.5h.01M70.5 804.5h.01M739.5 688.5h.01M11.5 45.5h.01M687.5 530.5h.01M845.5 166.5h.01M199.5 542.5h.01M371.5 311.5h.01M852.5 139.5h.01M253.5 776.5h.01M761.5 46.5h.01M288.5 706.5h.01M209.5 798.5h.01M329.5 911.5h.01M304.5 154.5h.01M152.5 589.5h.01M100.5 564.5h.01M16.5 893.5h.01M472.5 374.5h.01M297.5 810.5h.01M499.5 741.5h.01M695.5 99.5h.01M913.5 422.5h.01M911.5 610.5h.01M610.5 323.5h.01M140.5 815.5h.01M381.5 774.5h.01M873.5 575.5h.01M543.5 37.5h.01M70.5 172.5h.01M454.5 892.5h.01M380.5 490.5h.01M835.5 838.5h.01M824.5 438.5h.01M757.5 408.5h.01M194.5 110.5h.01M548.5 39.5h.01M303.5 419.5h.01M407.5 680.5h.01M890.5 886.5h.01M41.5 242.5h.01M853.5 476.5h.01M337.5 566.5h.01M779.5 392.5h.01M858.5 669.5h.01M832.5 279.5h.01M469.5 696.5h.01M501.5 478.5h.01M509.5 537.5h.01M234.5 581.5h.01M692.5 526.5h.01M104.5 403.5h.01M376.5 460.5h.01M716.5 541.5h.01M45.5 737.5h.01' stroke='%23f3f6ff' stroke-width='1.4' opacity='.78'/%3E%3Cpath d='M271.5 844.5h.01M663.5 579.5h.01M676.5 513.5h.01M504.5 887.5h.01M105.5 856.5h.01M693.5 199.5h.01M687.5 207.5h.01M463.5 290.5h.01M751.5 480.5h.01M136.5 54.5h.01M766.5 827.5h.01M158.5 457.5h.01M795.5 56.5h.01M429.5 216.5h.01M789.5 865.5h.01M390.5 447.5h.01M654.5 442.5h.01M681.5 761.5h.01M173.5 804.5h.01M788.5 673.5h.01M874.5 831.5h.01M769.5 102.5h.01M887.5 581.5h.01M910.5 277.5h.01M775.5 88.5h.01M55.5 560.5h.01' stroke='%23b4c8ff' stroke-width='1.6' opacity='.8'/%3E%3Cpath d='M17.5 451.5h.01M10.5 725.5h.01M744.5 208.5h.01M576.5 464.5h.01M67.5 635.5h.01M414.5 177.5h.01M420.5 336.5h.01M387.5 90.5h.01M688.5 480.5h.01M584.5 911.5h.01M457.5 632.5h.01M728.5 700.5h.01M297.5 561.5h.01M397.5 532.5h.01M614.5 853.5h.01M303.5 453.5h.01' stroke='%23ffe2bf' stroke-width='1.5' opacity='.78'/%3E%3Cpath d='M811.5 690.5h.01M188.5 832.5h.01M417.5 519.5h.01M65.5 753.5h.01M550.5 668.5h.01M629.5 255.5h.01M96.5 891.5h.01' stroke='%23ffc39c' stroke-width='1.5' opacity='.72'/%3E%3C/svg%3E");
+  --stars-a: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1103' height='1103' viewBox='0 0 1103 1103' fill='none' stroke-linecap='round'%3E%3Cdefs%3E%3CradialGradient id='g'%3E%3Cstop offset='0' stop-color='%23dfe9ff' stop-opacity='.55'/%3E%3Cstop offset='.35' stop-color='%23a9c0ff' stop-opacity='.16'/%3E%3Cstop offset='1' stop-color='%23a9c0ff' stop-opacity='0'/%3E%3C/radialGradient%3E%3C/defs%3E%3Cpath d='M63.5 574.5h.01M503.5 648.5h.01M294.5 83.5h.01M457.5 97.5h.01M485.5 451.5h.01M804.5 647.5h.01M447.5 1046.5h.01M473.5 753.5h.01M278.5 63.5h.01M546.5 276.5h.01M457.5 384.5h.01M421.5 736.5h.01M197.5 874.5h.01M386.5 873.5h.01M951.5 885.5h.01' stroke='%23f3f6ff' stroke-width='1.9' opacity='.95'/%3E%3Cpath d='M370.5 979.5h.01M602.5 512.5h.01M1046.5 224.5h.01M38.5 943.5h.01M315.5 640.5h.01M558.5 654.5h.01' stroke='%23b4c8ff' stroke-width='2' opacity='.95'/%3E%3Cpath d='M261.5 639.5h.01M306.5 589.5h.01M150.5 317.5h.01M272.5 909.5h.01' stroke='%23ffe2bf' stroke-width='2' opacity='.95'/%3E%3Ccircle cx='20.5' cy='614.5' r='7' fill='url(%23g)'/%3E%3Ccircle cx='20.5' cy='614.5' r='1.25' fill='%23ffffff'/%3E%3Ccircle cx='860.5' cy='813.5' r='7' fill='url(%23g)'/%3E%3Ccircle cx='860.5' cy='813.5' r='1.25' fill='%23ffffff'/%3E%3C/svg%3E");
+  --stars-b: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1301' height='1301' viewBox='0 0 1301 1301' fill='none' stroke-linecap='round'%3E%3Cdefs%3E%3CradialGradient id='g'%3E%3Cstop offset='0' stop-color='%23dfe9ff' stop-opacity='.55'/%3E%3Cstop offset='.35' stop-color='%23a9c0ff' stop-opacity='.16'/%3E%3Cstop offset='1' stop-color='%23a9c0ff' stop-opacity='0'/%3E%3C/radialGradient%3E%3C/defs%3E%3Cpath d='M311.5 578.5h.01M640.5 313.5h.01M607.5 696.5h.01M139.5 986.5h.01M158.5 866.5h.01M691.5 760.5h.01M59.5 687.5h.01M532.5 46.5h.01M532.5 959.5h.01M532.5 188.5h.01M204.5 635.5h.01M920.5 1114.5h.01M789.5 972.5h.01M1281.5 306.5h.01' stroke='%23f3f6ff' stroke-width='1.8' opacity='.92'/%3E%3Cpath d='M1179.5 1147.5h.01M567.5 688.5h.01M1094.5 1046.5h.01M482.5 437.5h.01M785.5 603.5h.01M77.5 55.5h.01' stroke='%23cfdcff' stroke-width='2.1' opacity='.95'/%3E%3Cpath d='M120.5 618.5h.01M1285.5 277.5h.01M556.5 86.5h.01' stroke='%23ffc39c' stroke-width='2' opacity='.9'/%3E%3Ccircle cx='174.5' cy='340.5' r='8' fill='url(%23g)'/%3E%3Cpath d='M165.5 340.5h18M174.5 331.5v18' stroke='%23ffffff' stroke-width='.6' opacity='.38'/%3E%3Ccircle cx='174.5' cy='340.5' r='1.35' fill='%23ffffff'/%3E%3Ccircle cx='1029.5' cy='904.5' r='8' fill='url(%23g)'/%3E%3Cpath d='M1020.5 904.5h18M1029.5 895.5v18' stroke='%23ffffff' stroke-width='.6' opacity='.38'/%3E%3Ccircle cx='1029.5' cy='904.5' r='1.35' fill='%23ffffff'/%3E%3C/svg%3E");
+  --stars-c: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1553' height='1553' viewBox='0 0 1553 1553' fill='none' stroke-linecap='round'%3E%3Cdefs%3E%3CradialGradient id='g'%3E%3Cstop offset='0' stop-color='%23dfe9ff' stop-opacity='.55'/%3E%3Cstop offset='.35' stop-color='%23a9c0ff' stop-opacity='.16'/%3E%3Cstop offset='1' stop-color='%23a9c0ff' stop-opacity='0'/%3E%3C/radialGradient%3E%3C/defs%3E%3Cpath d='M1244.5 172.5h.01M423.5 1155.5h.01M573.5 1258.5h.01M1111.5 420.5h.01M115.5 1378.5h.01M56.5 1409.5h.01M52.5 1409.5h.01M635.5 922.5h.01M304.5 1019.5h.01M819.5 1167.5h.01M834.5 1181.5h.01M779.5 381.5h.01M440.5 97.5h.01M1445.5 113.5h.01M176.5 1092.5h.01M118.5 323.5h.01' stroke='%23f3f6ff' stroke-width='1.8' opacity='.9'/%3E%3Cpath d='M159.5 344.5h.01M1425.5 1467.5h.01M872.5 929.5h.01M1002.5 152.5h.01M596.5 662.5h.01M1450.5 522.5h.01M1163.5 801.5h.01' stroke='%23b4c8ff' stroke-width='2' opacity='.95'/%3E%3Cpath d='M749.5 1096.5h.01M527.5 689.5h.01M474.5 94.5h.01M1056.5 1178.5h.01' stroke='%23ffe2bf' stroke-width='2.1' opacity='.92'/%3E%3Ccircle cx='246.5' cy='1235.5' r='11' fill='url(%23g)'/%3E%3Cpath d='M232.5 1235.5h28M246.5 1221.5v28' stroke='%23ffffff' stroke-width='.6' opacity='.38'/%3E%3Ccircle cx='246.5' cy='1235.5' r='1.6' fill='%23ffffff'/%3E%3Ccircle cx='1230.5' cy='1387.5' r='6' fill='url(%23g)'/%3E%3Ccircle cx='1230.5' cy='1387.5' r='1.2' fill='%23ffe9cf'/%3E%3Ccircle cx='299.5' cy='252.5' r='6' fill='url(%23g)'/%3E%3Ccircle cx='299.5' cy='252.5' r='1.2' fill='%23ffe9cf'/%3E%3C/svg%3E");
+}
+
+html { background: var(--night); -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body { margin: 0; color: var(--ink); font: 16px/1.6 -apple-system, system-ui, "Segoe UI", Roboto, sans-serif; }
+
+/* ---- the sky ------------------------------------------------------------------------------ */
+body::before, body::after, html::before, html::after {
+  content: ""; position: fixed; top: 0; left: 0; width: 100%; height: 100vh; height: 100lvh; pointer-events: none;
+}
+body::before {
+  z-index: -4;
+  background: var(--grain) 0 0 / 96px 96px, var(--stars-mid) 0 0 / 941px 941px,
+              var(--stars-far) 0 0 / 677px 677px, url(sky.webp) 78% 22% / cover no-repeat,
+              var(--sky-soft) 78% 22% / cover no-repeat, var(--night);
+}
+body::after  { z-index: -3; background: var(--stars-a) 40px 90px / 1103px 1103px; animation: twinkle 4.7s ease-in-out infinite alternate; }
+html::before { z-index: -3; background: var(--stars-b) 0 0 / 1301px 1301px; animation: twinkle 6.4s ease-in-out -2.1s infinite alternate; }
+html::after  { z-index: -3; background: var(--stars-c) 210px 30px / 1553px 1553px; animation: twinkle 8.3s ease-in-out -5.2s infinite alternate; }
+@media (max-aspect-ratio: 4/5) {
+  body::before {
+    background: var(--grain) 0 0 / 96px 96px, var(--stars-mid) 0 0 / 941px 941px,
+                var(--stars-far) 0 0 / 677px 677px,
+                url(sky-tall.webp) 80% 0 / cover no-repeat, var(--sky-tall-soft) 80% 0 / cover no-repeat, var(--night);
+  }
+}
+@keyframes twinkle { from { opacity: 1; } to { opacity: .22; } }
+
+/* a shooting star, twice in a long while, in the open sky beside the page (the element's right end is its head) */
+main::before {
+  content: ""; position: fixed; top: 0; left: -150px; z-index: -2; width: 150px; height: 1.5px; border-radius: 2px; pointer-events: none;
+  background: linear-gradient(90deg, rgba(190, 210, 255, 0), rgba(214, 228, 255, .55) 70%, #fff);
+  opacity: 0; transform-origin: 100% 50%; animation: meteor 41s linear infinite;
+}
+@keyframes meteor {
+  0%, 17%     { opacity: 0; transform: translate3d(96vw, 3vh, 0) rotate(157.8deg) scaleX(.25); }
+  17.3%       { opacity: .95; }
+  19%         { opacity: 0; transform: translate3d(calc(96vw - 22vmin), calc(3vh + 9vmin), 0) rotate(157.8deg) scaleX(1); }
+  19.1%, 66%  { opacity: 0; transform: translate3d(16vw, 30vh, 0) rotate(149deg) scaleX(.25); }
+  66.3%       { opacity: .85; }
+  67.8%       { opacity: 0; transform: translate3d(calc(16vw - 20vmin), calc(30vh + 12vmin), 0) rotate(149deg) scaleX(1); }
+  67.9%, 100% { opacity: 0; transform: translate3d(96vw, 3vh, 0) rotate(157.8deg) scaleX(.25); }
+}
+
+/* moving from one page of the site to another: the sky stays where it is and only the page changes */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+}
+
+/* ---- shared ------------------------------------------------------------------------------- */
+a { color: var(--accent); text-decoration-thickness: .06em; text-underline-offset: .18em; }
+a:hover { text-decoration-thickness: .12em; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+::selection { background: rgba(150, 180, 255, .35); }
+
+/* ---- the home page ------------------------------------------------------------------------ */
+.home main { max-width: 880px; margin: 0 auto; padding: 32px 16px 40px; }
+/* who made all this, and how to reach him.  The words sit straight on the sky; a soft patch of deeper night
+   travels behind them, so they stay easy to read wherever the galaxy happens to be on a given screen. */
+.who { position: relative; z-index: 0; margin: 0 0 26px; }
+.who::before {
+  content: ""; position: absolute; z-index: -1; top: -18px; right: -16px; bottom: -16px; left: -16px;
+  border-radius: 28px; background: rgba(3, 4, 12, .56); filter: blur(18px);
+}
+.home h1 { margin: 0 0 6px; letter-spacing: -.01em; text-shadow: 0 0 34px rgba(140, 175, 255, .45); }
+.tagline, .about, .contact { color: var(--ink-2); text-shadow: 0 0 2px var(--night), 0 0 7px var(--night); }
+.tagline { margin: 0 0 8px; font-size: 19px; line-height: 1.45; text-wrap: balance; }
+.tagline strong { color: #fff; font-weight: 650; }
+.about { margin: 0 0 10px; max-width: 62ch; text-wrap: balance; }
+.contact { margin: 0; font-size: 15px; }
+.apps { list-style: none; margin: 0; padding: 0; }
+.app {
+  display: grid; grid-template-columns: 72px 1fr; column-gap: 16px; align-items: start;
+  margin: 0 0 14px; padding: 16px; border: 1px solid var(--line); border-radius: 14px;
+  background: var(--plate);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .06), 0 22px 44px -28px #000;
+  transition: border-color .25s ease, box-shadow .25s ease;
+}
+/* each app lights its own plate, from the corner its icon sits in */
+@supports (color: color-mix(in srgb, red 50%, blue)) {
+  .app {
+    border-color: color-mix(in srgb, var(--accent) 16%, var(--line));
+    background: radial-gradient(130% 150% at 0% 0%, color-mix(in srgb, var(--accent) 15%, transparent), transparent 58%), var(--plate);
+  }
+  .app:hover {
+    border-color: color-mix(in srgb, var(--accent) 48%, var(--line));
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .08), 0 22px 44px -28px #000, 0 0 46px -16px color-mix(in srgb, var(--accent) 70%, transparent);
+  }
+}
+.app > * { grid-column: 2; }
+.app img {
+  grid-column: 1; grid-row: 1 / 5; width: 72px; height: 72px; border-radius: 16px;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, .10), 0 12px 28px -12px var(--accent);
+}
+.app h2 { margin: 0; font-size: 22px; line-height: 1.25; }
+.app p { margin: 2px 0 8px; line-height: 1.45; color: var(--ink-2); }
+.points { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 10px; padding: 0; list-style: none; }
+.points li { padding: 2px 10px; border-radius: 999px; background: rgba(190, 205, 255, .09); color: var(--ink-2); font-size: 13px; }
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; font-size: 14px; }
+.store { display: inline-block; padding: 4px 11px; border: 1px solid var(--line); border-radius: 10px; line-height: 1.3; color: var(--ink); }
+.store small { color: var(--ink-3); }
+a.store { text-decoration: none; border-color: var(--accent); }
+a.store:hover { background: rgba(190, 205, 255, .10); }
+.soon { color: var(--ink-3); }                 /* a link that is not there yet */
+@media (max-width: 560px) {
+  .home main { padding: 28px 12px 20px; }
+  .who::before { right: -12px; left: -12px; }
+  .tagline { font-size: 17.5px; }
+  .app { grid-template-columns: 56px 1fr; column-gap: 12px; padding: 12px; }
+  .app img { grid-row: 1 / 3; width: 56px; height: 56px; border-radius: 13px; }
+  .app h2 { font-size: 20px; }
+  .app p { font-size: 15px; }
+  .points, .actions { grid-column: 1 / -1; }
+  .actions { font-size: 13px; gap: 6px 10px; }
+  .store { padding: 3px 8px; font-size: 12.5px; }
+}
+
+/* ---- an app's support page and privacy policy --------------------------------------------- */
+.doc main {
+  box-sizing: content-box; max-width: 688px; margin: 28px auto 56px; padding: 32px 36px 44px;
+  border: 1px solid var(--line); border-radius: 18px;
+  background: linear-gradient(180deg, rgba(17, 22, 45, .88), rgba(7, 10, 23, .92));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .06), 0 30px 60px -36px #000;
+}
+@supports (color: color-mix(in srgb, red 50%, blue)) {
+  .doc main {
+    border-color: color-mix(in srgb, var(--accent) 14%, var(--line));
+    background: radial-gradient(90% 360px at 0% 0%, color-mix(in srgb, var(--accent) 11%, transparent), transparent 70%),
+                linear-gradient(180deg, rgba(17, 22, 45, .88), rgba(7, 10, 23, .92));
+  }
+}
+.doc h1 { margin: 0 0 4px; font-size: 28px; }
+.doc h2 { margin: 28px 0 8px; font-size: 19px; color: var(--accent); }
+.doc p, .doc li { color: var(--ink); }
+.doc .muted { color: var(--ink-3); }
+@media (max-width: 800px) {
+  .doc main { margin: 10px 8px 28px; padding: 24px 18px 32px; border-radius: 16px; }
+}
+
+/* ---- less motion, high contrast, paper ---------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  body::after, html::before, html::after { animation: none; }
+  main::before { display: none; }
+  .app { transition: none; }
+}
+@media (forced-colors: active) {
+  body::before, body::after, html::before, html::after, main::before, .who::before { display: none; }
+}
+@media print {
+  html { background: #fff; }
+  body, .doc p, .doc li, .doc h2, .app p, .tagline, .tagline strong, .about, .contact, .soon, .doc .muted, .store, .store small, .points li, a { color: #000; text-shadow: none; }
+  body::before, body::after, html::before, html::after, main::before, .who::before { display: none; }
+  .doc main, .app { background: none; border-color: #999; box-shadow: none; }
+  .doc main { margin: 0 auto; padding: 0; border: 0; }
+}
